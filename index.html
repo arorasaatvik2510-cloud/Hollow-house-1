@@ -16,5 +16,5 @@
   <body>
     <div id="root"></div>
     <script type="module" src="./src/main.tsx"></script>
-  </body>
+  <script>(()=>{const d=document.createElement('dialog');d.setAttribute('aria-label','ARORA Studios');d.style.cssText='border:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;background:radial-gradient(ellipse at top,#38241c,#090809 70%);color:#efd199;text-align:center;font:16px Georgia';d.innerHTML='<style>@keyframes arReveal{from{opacity:.2;transform:translateY(8px)}}@media(prefers-reduced-motion:no-preference){.arFrame{animation:arReveal .8s ease-out}}</style><div class="arFrame" style="padding:8vh 6vw;margin:auto"><div style="font:clamp(38px,9vw,96px) Georgia;letter-spacing:.14em">ARORA</div><div style="letter-spacing:.45em">STUDIOS</div><p>presents</p></div><button style="background:#171316;color:#ffe4ae;border:1px solid #96754a;padding:14px 26px;cursor:pointer">Skip</button>';document.body.append(d);let timer;function end(){clearTimeout(timer);d.close();d.remove()}const b=d.querySelector('button');b.onclick=end;d.oncancel=end;d.showModal();timer=setTimeout(()=>{end()},1700)})()</script></body>
 </html>
