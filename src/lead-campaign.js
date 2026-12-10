@@ -36,3 +36,12 @@
   d.append(b('Unload private resource',()=>{data=null;render();}),status);
  }
 })("hollow-house", "The Midnight Codex", "Astral Beyond Midnight", "#a986b8");
+
+// Open the full cinematic shell without bundling any private data.
+if (new URLSearchParams(location.search).get('developer') === '1') {
+  const link = document.createElement('a');
+  link.href = './developer-campaign.html';
+  link.textContent = 'Cinematic developer archive';
+  link.style.cssText = 'position:fixed;right:16px;bottom:70px;z-index:8999;background:#361723;color:#f7dfbf;padding:12px;border:1px solid #be6472;text-decoration:none';
+  document.body.append(link);
+}
