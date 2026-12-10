@@ -21,3 +21,19 @@ test('local developer resource import, master key search, solve and mobile layou
   await expect(page.getByText('KEY · QA correct 10',{exact:true})).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+
+test('all Obsidian themes toggle and persist without loading private campaign data',async({page})=>{
+  await page.goto('/developer-campaign.html');
+  const selector=page.getByLabel('Visual theme',{exact:true});
+  await expect(selector).toHaveValue('original');
+  for(const variant of ['obsidian-green','obsidian-orange','obsidian-gold','original']){
+    await selector.selectOption(variant);
+    await expect(page.locator('body')).toHaveAttribute('data-theme',variant);
+  }
+  await selector.selectOption('obsidian-gold');
+  await page.reload();
+  await expect(selector).toHaveValue('obsidian-gold');
+  await expect(page.locator('body')).toHaveAttribute('data-theme','obsidian-gold');
+  await expect(page.getByRole('heading',{name:'Open sealed campaign'})).toBeVisible();
+});
