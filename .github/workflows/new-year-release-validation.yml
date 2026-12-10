@@ -1,0 +1,33 @@
+name: New Year release validation
+on:
+  push:
+    branches: [release/new-year-2027]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  web-and-android-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: if test -f package-lock.json; then npm ci; else npm install; fi
+      - run: npm run build
+      - run: test -f dist/index.html && test -f dist/robots.txt && test -f dist/sitemap.xml
+      - run: if test ! -d android; then npx cap add android; fi
+      - run: npx cap sync android
+  ios-sync:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: if test -f package-lock.json; then npm ci; else npm install; fi
+      - run: npm run build
+      - run: if test ! -d ios; then npx cap add ios; fi
+      - run: npx cap sync ios
