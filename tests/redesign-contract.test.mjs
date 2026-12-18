@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const read = path => readFileSync(new URL('../'+path,import.meta.url),'utf8');
+const blob = text => createHash('sha1').update('blob '+Buffer.byteLength(text)+'\0').update(text).digest('hex');
+const css = read('src/index.css');
+const delimiter = '\n\n/* Approved Lunar Silence';
+const index = css.indexOf(delimiter);
+const layer = css.slice(index+2);
+test('approved theme is appended to the exact original CSS',()=>{assert.ok(index>0);assert.equal(blob(css.slice(0,index)),'b38d0f633178b51eddddc2a248da37240576f3e9');});
+test('game implementation and save behavior source is byte-identical to baseline',()=>{assert.equal(blob(read('src/App.tsx')),'d33001c029d2aceafd8d31a275e37aebf403dcb9');});
+test('new theme has keyboard focus, responsive rules and reduced motion',()=>{assert.match(layer,/:focus-visible/);assert.match(layer,/@media\(max-width:/);assert.match(layer,/prefers-reduced-motion:reduce/);assert.match(layer,/min-height:44px/);assert.match(layer,/overflow-wrap:anywhere/);});
+test('theme has no external assets or hidden controls',()=>{assert.doesNotMatch(layer,/url\(|display\s*:\s*none|visibility\s*:\s*hidden/i);});

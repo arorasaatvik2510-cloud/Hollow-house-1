@@ -2706,3 +2706,41 @@ h1,h2,h3{text-shadow:0 1px 16px #0005}em,.gold-text,.chapter-title em{color:#e0b
 .primary-button{background:linear-gradient(135deg,#f0d99f,#b98b43);border-color:#dfbd78;color:#17110a}
 .primary-button:hover{background:#e4c889;border-color:#e4c889}
 button:focus-visible{outline-color:#dfbd78}
+
+
+/* Approved Lunar Silence — cool moonlit chrome; scene artwork and puzzle hitboxes are untouched. */
+:root {
+  --bg:#0b1019; --panel:#141c29; --panel2:#1b2636; --line:#415063;
+  --muted:#b1bfce; --pale:#e6edf5; --gold:#c8d8f0;
+  --ice:#b9ddf3; --teal:#a5dbd3; --violet:#c9b9f1;
+}
+html,body { background:#0b1019; color:var(--pale); }
+.app-shell { background:radial-gradient(ellipse at 76% 10%,#23334a 0%,transparent 49%),var(--bg); }
+.topbar,.site-footer { border-color:var(--line); }
+.panel,.chapter-card,.objective-panel,.memory-lens-panel,.night-puzzle-panel,.journal-paper,.account-card,.save-card {
+  background:var(--panel); border-color:var(--line); box-shadow:0 10px 28px #0004;
+}
+.primary-button,.primary,.button-primary {
+  background:#ccdaf0!important; border-color:#d9e5f7!important; color:#101a29!important;
+  box-shadow:0 5px 18px #b0c6e31a;
+}
+.primary-button:hover:not(:disabled) { background:#edf4fe!important; }
+.primary-button:disabled { opacity:.58; cursor:not-allowed; }
+.secondary-button,.quiet-button,.account-button,.icon-button { background:#172233; border-color:#52657e; color:#dce7f5; }
+.section-kicker,.eyebrow,.chapter-number,.chapter-meta,.account-form label { color:#becde1; }
+.section-intro,.account-footnote,.account-card-title small,.account-signed-in p { color:var(--muted); font-size:1rem; line-height:1.65; }
+.account-form input { font-size:1rem; min-height:44px; }
+.primary-button,.secondary-button,.quiet-button,.account-button,.icon-button,.back-button,.hint-button,.account-mode-toggle { min-height:44px; }
+.night-clue,.night-answer,.inventory-item,.completion-card { background:#192537; border-color:#485a71; }
+.night-clue.found,.night-answer.selected { border-color:var(--ice); box-shadow:inset 0 0 0 1px #b9ddf344; }
+.toast { background:#d0ddf0; color:#122033; }
+.content-screen,.account-card,.night-puzzle-panel { min-width:0; overflow-wrap:anywhere; }
+:where(button,a,input,select,textarea,summary):focus-visible { outline:3px solid #c9b9f1; outline-offset:3px; }
+@media(max-width:540px) {
+  .account-status-pill { margin-left:0; }
+  .account-actions { align-items:stretch; }
+  .account-actions > button { flex:1 1 132px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}
